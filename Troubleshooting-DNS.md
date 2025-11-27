@@ -1,0 +1,132 @@
+Rapport de Troubleshooting DNS - Situation 1
+
+Nom : Wasiq Yassa
+
+# 1. Description du problème
+
+Le directeur a signalé une impossibilité d'accéder aux services de l'entreprise (intranet) ainsi qu'à Internet.
+
+Symptômes observés depuis le poste client (Direction) :
+
+Adressage IP : Le client reçoit bien une adresse IP via DHCP (192.168.0.10).
+
+<img width="805" height="288" alt="image" src="https://github.com/user-attachments/assets/746dac2b-5134-489d-8682-a256a54dc10c" />
+
+Connectivité IP : Le ping vers la passerelle (192.168.0.254) et vers Internet (8.8.8.8) fonctionne correctement.
+
+<img width="642" height="393" alt="image" src="https://github.com/user-attachments/assets/706098c1-db11-4ca3-b925-fb8bb9c23046" />
+
+Résolution DNS Internet : La commande dig www.google.com échoue avec un statut REFUSED.
+
+<img width="730" height="448" alt="image" src="https://github.com/user-attachments/assets/8ad33801-fe99-410a-8945-92c85877e4ee" />
+
+Résolution DNS Interne : La commande dig www.woodytoys.lab échoue.
+
+<img width="719" height="450" alt="image" src="https://github.com/user-attachments/assets/58e836d9-58f8-4bdb-88f6-2bd2f965c5aa" />
+
+# 2. Analyse et Démarche (Troubleshooting)
+
+## Étape 1 : Vérification de la connectivité
+
+Nous avons d'abord isolé le problème.
+
+Commande : ping 8.8.8.8
+
+Résultat : Succès.
+
+<img width="546" height="110" alt="image" src="https://github.com/user-attachments/assets/5c467d1b-9e04-4695-b6a5-314566459646" />
+
+Conclusion : Le câblage, le switch, le routeur et le NAT fonctionnent. Le problème se situe au niveau du DNS.
+
+## Étape 2 : Diagnostic du Serveur Resolver (192.168.0.2)
+
+Le client utilise le serveur 192.168.0.2 comme DNS. L'erreur REFUSED indique que le serveur rejette la demande.
+
+Analyse de configuration : Lecture du fichier /etc/bind/named.conf
+
+<img width="810" height="594" alt="image" src="https://github.com/user-attachments/assets/92bb6b06-3406-42f7-81b5-9410205e97d9" />
+
+<img width="499" height="652" alt="image" src="https://github.com/user-attachments/assets/477b96eb-4cb4-47c0-913a-3668b2c755af" />
+
+Constat : Le fichier ``named.conf.options`` ne contenait pas de directive allow-recursion. Par défaut, BIND peut restreindre la récursion au localhost, bloquant ainsi les demandes venant du LAN (192.168.0.0/24). Une erreur de frappe (192.168.1.0) pourrait être la raison du fait que l'on ne puisse pas ping www.google.com .
+
+## Étape 3 : Diagnostic du Serveur SOA (192.168.0.3)
+
+Une fois le Resolver configuré, l'accès Internet a été rétabli, mais l'accès interne (woodytoys.lab) échouait toujours. Le Resolver transférait bien la demande au SOA, mais ce dernier ne répondait pas.
+
+Test local sur SOA : dig @localhost www.woodytoys.lab a retourné connection refused.
+
+<img width="811" height="412" alt="image" src="https://github.com/user-attachments/assets/2b38eb21-3403-4662-bf38-70a02eb18c41" />
+
+
+Analyse des logs de démarrage : L'exécution manuelle de named -g a révélé l'erreur : ``creating TCP socket: address in use``.
+
+<img width="813" height="811" alt="image" src="https://github.com/user-attachments/assets/f62631c9-6758-4396-a123-ed40afd14d1a" />
+
+Analyse des processus : ps aux | grep named montrait un processus actif (PID 638).
+
+<img width="808" height="159" alt="image" src="https://github.com/user-attachments/assets/1d1cfa31-d28e-4780-a0cf-d6543eb899d4" />
+
+Conclusion : Un processus named "zombie" ou mal arrêté occupait le port 53 sans traiter les requêtes, empêchant le redémarrage propre du service.
+
+# 3. Hypothèse et Plan de correction
+
+Problème 1 (Resolver) : Configuration ACL manquante.
+Problème 2 (SOA) : Processus bloqué (Zombie).
+
+## Plan d'action :
+
+Sur le Resolver : Ajouter l'ACL allow-recursion pour autoriser le réseau 192.168.0.0/24.
+
+Sur le SOA : Tuer le processus bloquant manuellement et redémarrer le service.
+
+# 4. Implémentation de la solution
+
+## Correction 1 : Resolver (/etc/bind/named.conf)
+
+Ajout de l'autorisation pour le réseau local. Note : Une erreur de frappe (192.168.1.0) a été corrigée en 192.168.0.0 durant l'intervention.
+
+<img width="499" height="652" alt="image" src="https://github.com/user-attachments/assets/00a7d413-ce9d-472a-86b5-41a199489d3c" />
+
+````
+options {
+        directory "/var/cache/bind";
+        
+        // Ajout de l'autorisation de récursion pour le LAN
+        allow-recursion { 127.0.0.1; 192.168.0.0/24; };
+
+        dnssec-validation auto;
+        listen-on-v6 { any; };
+};
+````
+
+## Correction 2 : SOA (Gestion de processus)
+
+Identification et suppression du processus bloquant le port 53.
+
+Identification du PID (qui était 638 dans notre cas)
+ps aux | grep named
+
+<img width="808" height="159" alt="image" src="https://github.com/user-attachments/assets/59527eff-4713-4b66-86f5-d54844bdee5e" />
+
+Arrêt forcé du processus zombie
+kill -9 638
+
+Redémarrage propre du service
+service named start
+
+# 5. Vérification finale
+
+Les tests ont été effectués depuis le client direction.
+
+1. Test Internet :
+
+<img width="720" height="588" alt="image" src="https://github.com/user-attachments/assets/ad3f58df-3ade-4ebe-a683-04d4d62e921a" />
+
+2. Test Intranet :
+
+<img width="724" height="476" alt="image" src="https://github.com/user-attachments/assets/63286eb2-aa1b-4d10-bab6-0763f163bd0a" />
+
+# 6. Conclusion
+
+L'incident a été résolu. La panne résultait de la combinaison d'une restriction de sécurité trop stricte sur le serveur Resolver (bloquant les clients) et d'un plantage sur le serveur SOA (processus fantôme bloquant le port 53). L'intervention a permis de rétablir tous les services.
