@@ -71,8 +71,9 @@ Conclusion : Un processus named "zombie" ou mal arrêté occupait le port 53 san
 
 # 3. Hypothèse et Plan de correction
 
-Problème 1 (Resolver) : Configuration ACL manquante.
-Problème 2 (SOA) : Processus bloqué (Zombie).
+****Problème 1 (Resolver)**** : Configuration ACL manquante.
+
+****Problème 2 (SOA)**** : Processus bloqué (Zombie).
 
 ## Plan d'action :
 
