@@ -75,15 +75,15 @@ Conclusion : Un processus named "zombie" ou mal arrêté occupait le port 53 san
 
 # 3. Hypothèse et Plan de correction
 
-****Problème 1 (Resolver)**** : Configuration ACL manquante.
+****Problème 1 (Resolver)**** : L'erreur REFUSED obtenue lors du dig indique que le serveur fonctionne mais rejette la demande du client. Cela suggère une restriction d'accès au niveau des ACLs (Access Control Lists) dans la configuration BIND.
 
-****Problème 2 (SOA)**** : Processus bloqué (Zombie).
+****Problème 2 (SOA)**** : L'erreur creating TCP socket: address in use dans les logs indique que le port 53 est déjà occupé, empêchant le service de démarrer correctement. L'analyse des processus (ps) a confirmé la présence d'un processus named résiduel.
 
-## Plan d'action :
+## Plan d'action
 
-Sur le Resolver : Ajouter l'ACL allow-recursion pour autoriser le réseau 192.168.0.0/24.
+Sur le Resolver : Vérifier et corriger la directive allow-recursion dans ``/etc/bind/named.conf`` pour autoriser le réseau 192.168.0.0/24.
 
-Sur le SOA : Tuer le processus bloquant manuellement et redémarrer le service.
+Sur le SOA : Tuer le processus bloquant (PID 638) manuellement et redémarrer le service.
 
 # 4. Implémentation de la solution
 
