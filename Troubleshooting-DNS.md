@@ -87,9 +87,15 @@ Sur le SOA : Tuer le processus bloquant (PID 638) manuellement et redémarrer le
 
 # 4. Implémentation de la solution
 
-## Correction 1 : Resolver (/etc/bind/named.conf)
+## 4.1 Correction sur le Resolver (/etc/bind/named.conf)
 
-Ajout de l'autorisation pour le réseau local. Note : Une erreur de frappe (192.168.1.0) a été corrigée en 192.168.0.0 durant l'intervention.
+La configuration BIND a été modifiée pour autoriser les requêtes récursives provenant du réseau local.
+
+Fichier modifié : /etc/bind/named.conf
+
+Action : Ajout de l'ACL allow-recursion.
+
+Rectification : Une erreur de saisie dans la définition du réseau (192.168.1.0) a été identifiée et corrigée par le bon sous-réseau (192.168.0.0/24).
 
 <img width="499" height="652" alt="image" src="https://github.com/user-attachments/assets/00a7d413-ce9d-472a-86b5-41a199489d3c" />
 
@@ -105,21 +111,22 @@ options {
 };
 ````
 
-## Correction 2 : SOA (Gestion de processus)
+## 4.2 Correction sur le SOA (Gestion de processus)
 
-Identification et suppression du processus bloquant le port 53.
+L'intervention a consisté à libérer le port 53 bloqué par un processus zombie pour permettre le redémarrage du service DNS.
 
-Identification du PID (qui était 638 dans notre cas)
-ps aux | grep named
+****Identification du processus bloquant :**** La commande suivante a confirmé que le PID 638 (instance précédente de named) occupait toujours le port.
+
+``ps aux | grep named``
 
 <img width="808" height="159" alt="image" src="https://github.com/user-attachments/assets/59527eff-4713-4b66-86f5-d54844bdee5e" />
 
-Arrêt forcé du processus zombie
+****Arrêt forcé du processus zombie**** : le processus a été terminé manuellement via un signal SIGKILL (-9), suivi d'un redémarrage propre du service.
+
+````
 kill -9 638
-
-Redémarrage propre du service
 service named start
-
+````
 # 5. Vérification finale
 
 Les tests ont été effectués depuis le client direction.
