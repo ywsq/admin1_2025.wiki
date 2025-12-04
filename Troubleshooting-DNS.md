@@ -1,6 +1,10 @@
-Rapport de Troubleshooting DNS - Situation 1
+Rapport de Troubleshooting DNS
 
-Nom : Wasiq Yassa
+Auteur : Wasiq Yassa
+
+Usage de l'IA : Aide à la reformulation et correction orthographique
+
+Situation : 1
 
 # 1. Description du problème
 
