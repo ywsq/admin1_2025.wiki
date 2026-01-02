@@ -148,3 +148,21 @@ Résultat : le message ``YES DONE`` est visible dans la liste des messages.
 <img width="385" height="130" alt="image" src="https://github.com/user-attachments/assets/8bf47295-0935-495e-a8b2-0c5c7cb7dac7" />
 
 Déduction : au delà de l’acceptation SMTP, la livraison est réussie puisque le destinataire reçoit et consulte le message.
+
+# Usage des IAGs
+
+``prompt : Dans ma trace, le serveur répond 554 5.7.1 Recipient address rejected: Access denied. Quelles règles Postfix peuvent provoquer un rejet à ce moment précis?
+réponse : le rejet correspond typiquement à des politiques de contrôle appliquées à la validation du destinataire et/ou aux droits de relai (recipient/relay restrictions, access maps, réseaux autorisés), ce qui oriente la recherche vers des paramètres de type mynetworks et restrictions SMTP.``
+
+``prompt : J’ai un rejet. Est-ce correct de dire que le serveur restreint certaines adresses ou c'est trop spécifique? Propose une formulation plus exacte.
+réponse : formulation plus rigoureuse, indiquant un rejet SMTP applicatif lié à une politique d’autorisation (accès/relai/recipient) plutôt qu’une restriction par adresse non démontrée.``
+
+``prompt : Que signifie exactement NOQUEUE: reject dans les logs Postfix?
+réponse : NOQUEUE signifie que le message n’a pas été mis en file d’attente (rejet avant queue-id), ce qui confirme un refus à l’entrée lors de la transaction SMTP.``
+
+
+``prompt : Est-ce que la formulation de ma déduction est correcte?
+réponse : le raisonnement général a été validé (rejet serveur, pas panne réseau) et il a proposé des ajustements pour mieux relier l’indice à une hypothèse de configuration (politique SMTP).``
+
+``prompt : Harmonise le style de mon rapport et reformule les passages, sans modifier le contenu technique.
+réponse : reformulation de certains passages en style académique et cohérence de la structure, sans modifier les éléments factuels ni les preuves.``
