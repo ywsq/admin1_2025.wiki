@@ -123,7 +123,7 @@ Les symptômes sont cohérents les uns avec les autres. Le poste direction poss�
 
 Après correction du resolver, l’accès Internet a été rétabli, mais la résolution interne de ``www.woodytoys.lab`` échouait toujours depuis le poste Direction. Une vérification sur le SOA a montré que le service DNS n’était pas joignable.
 
-L'exécution manuelle ``named -g`` affiche ``creating TCP socket: address in use``, ce qui indique que le port 53 est déjà occupé. ``ps aux`` confirme la présence d’une instance named active (PID 638).
+Sur le SOA, l'exécution manuelle ``named -g`` affiche ``creating TCP socket: address in use``, ce qui indique que le port 53 est déjà occupé. ``ps aux`` confirme la présence d’une instance named active (PID 638).
 
 <img width="813" height="811" alt="image" src="https://github.com/user-attachments/assets/f62631c9-6758-4396-a123-ed40afd14d1a" />
 
