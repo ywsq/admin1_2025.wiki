@@ -1,12 +1,11 @@
 # Rapport de Troubleshooting DNS Situation 1
 
-````
 Auteur : Yassa Wasiq
-Date : 9 Janvier 2026
-Usage des IAGs : Une IAG a été utilisée pour la correction orthographique et à la reformulation. Un compte-rendu de cet usage (prompts + réponses) est fourni en fin de rapport.
-Premier dépôt: https://github.com/ywsq/admin1_2025/wiki/Troubleshooting-DNS/30ac43791fd9450ed6e1adf9bfbd4b74dca95719
-Exercice 1
-````
+* Date : 9 Janvier 2026
+* Usage des IAGs : Une IAG a été utilisée pour la correction orthographique et à la reformulation. Un compte-rendu de cet usage (prompts + réponses) est fourni en fin de rapport.
+* Exercice 1
+* [Première soumission](https://github.com/ywsq/admin1_2025/wiki/Troubleshooting-DNS/30ac43791fd9450ed6e1adf9bfbd4b74dca95719)
+
 
 # 1. Bug report
 
@@ -108,7 +107,7 @@ Résultat : Je consulte les logs depuis le resolver et je vois que le serveur re
 
 <img width="1093" height="312" alt="image" src="https://github.com/user-attachments/assets/753c2314-c4be-4801-a179-d4fd3083ee0e" />
 
-Déduction : Les refus que je vois dans les logs sont cohérents avec celle de la trace wireshark. Le problème ne vient pas de la connectivité ou du poste direction. Le resolver considère que 192.168.0.10 n'est pas autorisé à interroger le cache DNS, ce qui empêche de bénéficier de la résolution récursive qui est nécessaire.
+Déduction : Les refus observés dans les logs sont cohérents avec la trace Wireshark. Le problème ne vient pas de la connectivité ou du poste direction. Le resolver considère que 192.168.0.10 n'est pas autorisé à interroger le cache DNS, ce qui empêche de bénéficier de la résolution récursive qui est nécessaire.
 
 ## 3. Identification et description du problème
 
@@ -116,7 +115,7 @@ Déduction : Les refus que je vois dans les logs sont cohérents avec celle de l
 
 Les symptômes sont cohérents les uns avec les autres. Le poste direction possède une configuration IP valide et une connectivité IP fonctionnelle vers Internet, les tests DNS échouent avec REFUSED, et les logs du resolver confirment un rejet des requêtes provenant de 192.168.0.10 via le message ``allow-query-cache did not match``, ce qui implique que l’hôte n’est pas inclus dans l’ensemble des clients autorisés à utiliser le cache DNS et donc à bénéficier de la résolution récursive.
 
-``/etc/bind/named.conf`` Une erreur de sous-réseau (192.168.1.0/24 au lieu de 192.168.0.0/24) pourrait être la principale cause du fait que les clients ne peuvent pas ``ping www.google.com`` .
+``/etc/bind/named.conf`` Une erreur de sous-réseau (192.168.1.0/24 au lieu de 192.168.0.0/24) excluait le poste 192.168.0.10 des clients autorisés, ce qui explique le REFUSED et ``allow-query-cache did not match``.
 
 <img width="499" height="652" alt="image" src="https://github.com/user-attachments/assets/477b96eb-4cb4-47c0-913a-3668b2c755af" />
 
@@ -124,7 +123,7 @@ Les symptômes sont cohérents les uns avec les autres. Le poste direction poss�
 
 Après correction du resolver, l’accès Internet a été rétabli, mais la résolution interne de ``www.woodytoys.lab`` échouait toujours depuis le poste Direction. Une vérification sur le SOA a montré que le service DNS n’était pas joignable.
 
-L'exécution de manuelle ``named -g`` affiche ``creating TCP socket: address in use``, ce qui indique que le port 53 est déjà occupé et empêche le démarrage d’une nouvelle instance.
+L'exécution manuelle ``named -g`` affiche ``creating TCP socket: address in use``, ce qui indique que le port 53 est déjà occupé. ``ps aux`` confirme la présence d’une instance named active (PID 638).
 
 <img width="813" height="811" alt="image" src="https://github.com/user-attachments/assets/f62631c9-6758-4396-a123-ed40afd14d1a" />
 
