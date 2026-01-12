@@ -4,6 +4,7 @@
 Auteur : Yassa Wasiq
 Date : 9 Janvier 2026
 Usage des IAGs : Une IAG a été utilisée pour la correction orthographique et à la reformulation. Un compte-rendu de cet usage (prompts + réponses) est fourni en fin de rapport.
+Premier dépôt: https://github.com/ywsq/admin1_2025/wiki/Troubleshooting-DNS/30ac43791fd9450ed6e1adf9bfbd4b74dca95719
 Exercice 1
 ````
 
