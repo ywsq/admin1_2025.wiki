@@ -77,7 +77,7 @@ Machine : direction
 
 Résultat : Il y a bien un échange entre le poste direction et le serveur : 
 
-* Direction envoi une requête DNS de type A pour www.google.com vers le resolver (192.168.0.2).
+* Direction envoie une requête DNS de type A pour www.google.com vers le resolver (192.168.0.2).
 
 * Le resolver renvoie REFUSED.
 
@@ -91,7 +91,7 @@ Machine : resolver
 
 Commande : ``netstat -ntplu``
 
-Résultat : le processus named écoute sur le port 53 en UDP et en TCP.
+Résultat : le processus ``named`` écoute sur le port 53 en UDP et en TCP.
 
 <img width="972" height="329" alt="image" src="https://github.com/user-attachments/assets/1e66eee8-ca9a-42ef-bdb1-94ead12e5352" />
 
@@ -103,11 +103,11 @@ Machine : resolver
 
 Commande : ``ping www.google.com`` (depuis direction)
 
-Résultat : Je regarde les logs depuis le resolver et je vois que le serveur reçoit bien les requêtes A et AAAA pour www.google.com provenant de 192.168.0.10 (direction) mais il les rejette. ``denied (allow-query-cache did not match)``
+Résultat : Je consulte les logs depuis le resolver et je vois que le serveur reçoit bien les requêtes A et AAAA pour www.google.com provenant de 192.168.0.10 (direction) mais il les rejette. ``denied (allow-query-cache did not match)``
 
 <img width="1093" height="312" alt="image" src="https://github.com/user-attachments/assets/753c2314-c4be-4801-a179-d4fd3083ee0e" />
 
-Déduction : Les refus que je vois dans les logs sont cohérentes avec celle de la trace wireshark. Le problème ne vient pas de la connectivité ou du poste direction. Le resolver considère que 192.168.0.10 n'est pas autorisé à interroger le cache DNS, ce qui empêche de bénéficier de la résolution récursive qui est nécessaire.
+Déduction : Les refus que je vois dans les logs sont cohérents avec celle de la trace wireshark. Le problème ne vient pas de la connectivité ou du poste direction. Le resolver considère que 192.168.0.10 n'est pas autorisé à interroger le cache DNS, ce qui empêche de bénéficier de la résolution récursive qui est nécessaire.
 
 ## 3. Identification et description du problème
 
@@ -136,9 +136,7 @@ Déduction : Un processus named résiduel ou mal arrêté occupait le port 53 sa
 # 4. Proposition de solution
 ## 4.1 Resolver (192.168.0.2)
 
-Je dois rétablir le bon fonctionnement du resolver en autorisant la récursion, et donc l'accès au cache pour le réseau 192.168.0.0/24, en corrigeant l'erreur de sous-réseau.
-
-Configuration appliquée : 
+Je dois rétablir le bon fonctionnement du resolver en autorisant la récursion, et donc l'accès au cache pour le réseau 192.168.0.0/24, en corrigeant l'erreur de sous-réseau. 
 
 Configuration : 
 
