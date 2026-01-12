@@ -4,7 +4,6 @@ Auteur : Yassa Wasiq
 * Date : 29 décembre 2025
 * Usage des IAGs : Une IAG a été utilisée au-delà de la correction orthographique (structuration de la démarche, aide au diagnostic, rédaction). Un compte-rendu de cet usage (prompts + réponses) est fourni en fin de rapport.
 * Exercice 1
-* [Première soumission]()
 
 # Contexte
 
