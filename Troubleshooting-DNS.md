@@ -122,9 +122,9 @@ Les symptômes sont cohérents les uns avec les autres. Le poste direction poss�
 
 ## 3.2 Résolution interne
 
-La résolution interne est défaillante. Le test ``dig www.woodytoys.lab`` retourne ``recursion requested but not available`` et le démarrage manuel ``named -g`` montre un conflit de port ``address in use``. La commande ``ps aux`` montre la présence d’un processus named résiduel (PID 638). Cela signifie que le SOA ne répond pas correctement aux requêtes relatives à la zone interne car le processus résiduel (PID 638) empêche le fonctionnement du service.
+Après correction du resolver, l’accès Internet a été rétabli, mais la résolution interne de ``www.woodytoys.lab`` échouait toujours depuis le poste Direction. Une vérification sur le SOA a montré que le service DNS n’était pas joignable.
 
-L'exécution de ``named -g`` a révélé l'erreur : ``creating TCP socket: address in use``.
+L'exécution de manuelle ``named -g`` affiche ``creating TCP socket: address in use``, ce qui indique que le port 53 est déjà occupé et empêche le démarrage d’une nouvelle instance.
 
 <img width="813" height="811" alt="image" src="https://github.com/user-attachments/assets/f62631c9-6758-4396-a123-ed40afd14d1a" />
 
@@ -132,7 +132,7 @@ L'exécution de ``named -g`` a révélé l'erreur : ``creating TCP socket: addre
 
 <img width="808" height="159" alt="image" src="https://github.com/user-attachments/assets/1d1cfa31-d28e-4780-a0cf-d6543eb899d4" />
 
-Déduction : Un processus named résiduel ou mal arrêté occupait le port 53 sans traiter les requêtes, empêchant le redémarrage propre du service.
+Déduction : une instance ``named`` occupait déjà le port 53, empêchant le démarrage propre du service DNS sur le SOA et rendant la zone interne indisponible.
 
 # 4. Proposition de solution
 ## 4.1 Resolver (192.168.0.2)
