@@ -184,3 +184,34 @@ J'ai effectué les tests finaux depuis le client direction.
 # 6. Conclusion
 
 La cause de la panne est due à deux dysfonctionnements : une erreur de politique sur le resolver empêchant le client d’exploiter la résolution récursive (refus confirmé par Wireshark et logs), et un service interne indisponible sur le SOA en raison d’un processus named résiduel occupant le port 53. Les corrections appliquées sur ces deux points ont permis de restaurer la résolution DNS externe et interne, et donc l’accès complet aux services.
+
+# Usage des IAG
+````
+Question : Est-ce que je peux le formuler comme suit (déduction sur cache DNS et résolution récursive) ?
+Réponse : validation de la cohérence et propose une version plus précise insistant sur la concordance entre REFUSED et allow-query-cache did not match.
+````
+````
+Question : Est-ce que ma phrase est logique et cohérente ?
+Réponse : Confirme que la phrase est globalement cohérente et recommande d’éviter les formulations hypothétiques ("peut-être") lorsqu’une preuve de configuration est présente.
+````
+````
+Question : Peux-tu reformuler cette déduction pour qu’elle soit plus précise techniquement et qu’elle évite les formulations hypothétiques, sans ajouter de nouvelles informations :
+"Le serveur DNS répond mais refuse de traiter la requête..."
+Réponse : Reformulation structurée et plus précise techniquement.
+````
+````
+Question : Peux-tu repérer les répétitions dans mon rapport et me proposer une reformulation.
+Réponse : Détection de répétitions dans le rapport et proposition d'une phrase plus fluide et sans redondance.
+````
+````
+Question : Peux-tu reformuler la phrase suivante sur les logs en une phrase plus professionnelle, sans changer l’idée ni ajouter de contenu technique.
+Réponse : Correction des fautes et formulation plus concise, précise de l'interprétation et de la rédaction du paragraphe.
+````
+````
+Question : Peux-tu vérifier les transitions entre les sections pour garantir que la lecture soit fluide.
+Réponse : Retour sur la structure logique, validation et pistes d'amélioration sur la transition logique entre les sections.
+````
+````
+Question : Peux-tu vérifier que chaque Déduction découle directement du Résultat dans la même sous-section?
+Réponse : Vérifie que les phrases ne semblent pas trop affirmatives par rapport aux preuves affichées afin que je les reformule de manière plus prudente.
+````
