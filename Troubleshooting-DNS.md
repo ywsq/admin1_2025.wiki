@@ -173,7 +173,7 @@ Le processus a été terminé manuellement via un signal SIGKILL (-9), suivi d'u
 
 J'ai effectué les tests finaux depuis le client direction.
 
-5.1 Test Internet :
+## 5.1 Test Internet :
 
 Commande : ``dig www.google.com``
 
@@ -183,7 +183,7 @@ Résultat : la résolution de www.google.com aboutit et le serveur DNS ne renvoi
 
 Déduction : l’accès aux ressources Internet est rétabli sur le plan DNS. La correction du sous-réseau dans la configuration de ``named.conf`` sur le resolver permet au poste Direction d’utiliser la résolution récursive.
 
-5.2 Test Intranet :
+## 5.2 Test Intranet :
 
 Commande : ``dig www.woodytoys.lab``
 
