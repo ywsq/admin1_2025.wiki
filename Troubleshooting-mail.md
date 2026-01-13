@@ -13,7 +13,10 @@ Le réseau woodytoys.lab (192.168.0.0/24) contient un serveur mail qui est ident
 
 # 1. Bug Report
 
-Les employés ouvrent mutt, lisent des messages mais lorsqu’ils tentent d’envoyer un message, l’opération échoue.
+* Depuis le client atelier (tutu), l’envoi d’un e-mail via mutt vers toto@woodytoys.lab échoue alors que la consultation de mail fonctionne.  
+* Reproduction : sur atelier, ouvrir mutt (tutu), rédiger un mail pour toto@woodytoys.lab et l'envoyer.  
+* Observation : rejet côté serveur, rejected, access denied.
+* Attendu : accepté, message mis en queue puis livré et visible côté directeur.
 
 # 2. Collecte des symptômes
 
