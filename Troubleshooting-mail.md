@@ -7,7 +7,7 @@ Auteur : Yassa Wasiq
 
 # Contexte
 
-Le réseau woodytoys.lab (192.168.0.0/24) contient un serveur mail qui est identifié par le FQDN mail.woodytoys.lab à l’adresse 192.168.0.5. Les clients (atelier et directeur) utilisent mutt pour interagir avec leur boites, avec IMAP pour la consultation et un accès SMTP pour l’envoi. L’objectif du troubleshooting est de démontrer, à partir d’indices réseau pourquoi la consultation fonctionne alors que l’envoi échoue.
+Le réseau woodytoys.lab (192.168.0.0/24) contient un serveur mail qui est identifié par le FQDN mail.woodytoys.lab à l’adresse 192.168.0.5. Les clients (atelier et directeur) utilisent mutt pour interagir avec leurs boites, via IMAP pour la consultation et un accès SMTP pour l’envoi. L’objectif du troubleshooting est de démontrer, à partir d’indices réseau pourquoi la consultation fonctionne alors que l’envoi échoue.
 
 <img width="731" height="573" alt="image" src="https://github.com/user-attachments/assets/562b1348-2f96-40e7-b1cd-bfd4a59000c3" />
 
@@ -17,7 +17,7 @@ Les employés ouvrent mutt, lisent des messages mais lorsqu’ils tentent d’en
 
 # 2. Collecte des symptômes
 
-## 2.1 résolution DNS
+## 2.1 Résolution DNS
 
 Machine : atelier
 
@@ -35,11 +35,11 @@ Machine : atelier
 
 Commande : ``ping 192.168.0.5``
 
-Résultat: réponses reçues indiquant que l’hôte est joignable.
+Résultat : réponses reçues indiquant que l’hôte est joignable.
 
 <img width="594" height="112" alt="image" src="https://github.com/user-attachments/assets/f850f238-80d6-4e06-84c2-93d40e962562" />
 
-Déduction: le réseau fonctionne correctement entre le client et le serveur. La cause est donc plus probablement liée à un port ou un service.
+Déduction : le réseau fonctionne correctement entre le client et le serveur. La cause est donc plus probablement liée à un port ou un service.
 
 ## 2.3 netstat
 
@@ -103,6 +103,8 @@ Changement : correction de la plage ``mynetworks`` afin d'avoir le LAN réel.
 Avant : ``mynetworks = 182.168.0.0/24 127.0.0.0/8 [::1]/128``
 
 Après : ``mynetworks = 192.168.0.0/24 127.0.0.0/8 [::1]/128``
+
+Après la modification de ``main.cf``, j’ai appliqué la nouvelle configuration en rechargeant le service Postfix, afin que les changements soient effectivement pris en compte.
 
 ## 4.2 Validation de la résolution
 
