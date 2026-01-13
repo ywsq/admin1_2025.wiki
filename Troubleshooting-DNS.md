@@ -169,17 +169,29 @@ service named start
 
 Le processus a été terminé manuellement via un signal SIGKILL (-9), suivi d'un redémarrage propre du service.
 
-# 5. Vérification finale
+# 5. Validation de la résolution
 
 J'ai effectué les tests finaux depuis le client direction.
 
-1. Test Internet :
+5.1 Test Internet :
+
+Commande : ``dig www.google.com``
+
+Résultat : la résolution de www.google.com aboutit et le serveur DNS ne renvoie plus REFUSED. La présence d’une section ANSWER confirme que le resolver traite désormais les requêtes récursives émises par le poste direction.
 
 <img width="720" height="588" alt="image" src="https://github.com/user-attachments/assets/ad3f58df-3ade-4ebe-a683-04d4d62e921a" />
 
-2. Test Intranet :
+Déduction : l’accès aux ressources Internet est rétabli sur le plan DNS. La correction du sous-réseau dans la configuration de ``named.conf`` sur le resolver permet au poste Direction d’utiliser la résolution récursive.
+
+5.2 Test Intranet :
+
+Commande : ``dig www.woodytoys.lab``
+
+Résultat : la résolution de www.woodytoys.lab aboutit avec une section ANSWER, ce qui confirme que la zone interne est à nouveau accessible et que le SOA répond correctement.
 
 <img width="724" height="476" alt="image" src="https://github.com/user-attachments/assets/63286eb2-aa1b-4d10-bab6-0763f163bd0a" />
+
+Déduction : la résolution DNS interne est rétablie. L’intranet est de nouveau joignable depuis le poste direction.
 
 # 6. Conclusion
 
