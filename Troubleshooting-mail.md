@@ -157,18 +157,28 @@ Déduction : au delà de l’acceptation SMTP, la livraison est réussie puisque
 
 # Usage des IAGs
 
-``prompt : Dans ma trace, le serveur répond 554 5.7.1 Recipient address rejected: Access denied. Quelles règles Postfix peuvent provoquer un rejet à ce moment précis?
-réponse : le rejet correspond typiquement à des politiques de contrôle appliquées à la validation du destinataire et/ou aux droits de relai (recipient/relay restrictions, access maps, réseaux autorisés), ce qui oriente la recherche vers des paramètres de type mynetworks et restrictions SMTP.``
+````
+Question : Dans ma trace, le serveur répond 554 5.7.1 Recipient address rejected: Access denied. Quelles règles Postfix peuvent provoquer un rejet à ce moment précis?
+Réponse : le rejet correspond typiquement à des politiques de contrôle appliquées à la validation du destinataire et/ou aux droits de relai (recipient/relay restrictions, access maps, réseaux autorisés), ce qui oriente la recherche vers des paramètres de type mynetworks et restrictions SMTP.
+````
+````
+Question : J’ai un rejet. Est-ce correct de dire que le serveur restreint certaines adresses ou c'est trop spécifique? Propose une formulation plus exacte.
+Réponse : formulation plus rigoureuse, indiquant un rejet SMTP applicatif lié à une politique d’autorisation (accès/relai/recipient) plutôt qu’une restriction par adresse non démontrée.
+````
 
-``prompt : J’ai un rejet. Est-ce correct de dire que le serveur restreint certaines adresses ou c'est trop spécifique? Propose une formulation plus exacte.
-réponse : formulation plus rigoureuse, indiquant un rejet SMTP applicatif lié à une politique d’autorisation (accès/relai/recipient) plutôt qu’une restriction par adresse non démontrée.``
-
-``prompt : Que signifie exactement NOQUEUE: reject dans les logs Postfix?
-réponse : NOQUEUE signifie que le message n’a pas été mis en file d’attente (rejet avant queue-id), ce qui confirme un refus à l’entrée lors de la transaction SMTP.``
-
-
-``prompt : Est-ce que la formulation de ma déduction est correcte?
-réponse : le raisonnement général a été validé (rejet serveur, pas panne réseau) et il a proposé des ajustements pour mieux relier l’indice à une hypothèse de configuration (politique SMTP).``
-
-``prompt : Harmonise le style de mon rapport et reformule les passages, sans modifier le contenu technique.
-réponse : reformulation de certains passages en style académique et cohérence de la structure, sans modifier les éléments factuels ni les preuves.``
+````
+Question : Que signifie exactement NOQUEUE: reject dans les logs Postfix?
+Réponse : NOQUEUE signifie que le message n’a pas été mis en file d’attente (rejet avant queue-id), ce qui confirme un refus à l’entrée lors de la transaction SMTP.
+````
+````
+Question : Est-ce que la formulation de ma déduction est correcte?
+Réponse : le raisonnement général a été validé (rejet serveur, pas panne réseau) et il a proposé des ajustements pour mieux relier l’indice à une hypothèse de configuration (politique SMTP).
+````
+````
+Question : Harmonise le style de mon rapport et reformule les passages, sans modifier le contenu technique.
+Réponse : reformulation de certains passages en style académique et cohérence de la structure, sans modifier les éléments factuels ni les preuves.
+````
+````
+Question : J’ai un doute : un rejet Recipient address rejected signifie-t-il forcément que l’utilisateur destinataire n’existe pas ?
+Réponse : Non, car ce libellé peut recouvrir des causes différentes selon la politique configurée (contrôle d’accès, relai non autorisé, table de restrictions, domaines acceptés, etc.) ...
+````
