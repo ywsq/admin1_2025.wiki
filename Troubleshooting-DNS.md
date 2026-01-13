@@ -9,7 +9,14 @@ Auteur : Yassa Wasiq
 
 # 1. Bug report
 
-Le directeur a signalé une impossibilité d’accéder aux services de l’entreprise (intranet) ainsi qu’à Internet depuis le poste client direction. L’objectif consistait à identifier l’origine de la panne puis à la corriger.
+* Depuis le poste client direction, l’utilisateur signale une indisponibilité simultanée de l’intranet (www.woodytoys.lab) et de l’accès Internet par nom de domaine (exemple, www.google.com). La connectivité IP est fonctionnelle (ping vers la passerelle et vers une IP publique 8.8.8.8), mais toute résolution DNS échoue : ``dig www.google.com`` retourne REFUSED et ``ping www.google.com`` renvoie une erreur de résolution. Le poste direction utilise le resolver interne 192.168.0.2 comme serveur DNS. 
+
+* Reproduction : depuis le poste client direction, exécuter ``ping 192.168.0.254``, puis ``ping 8.8.8.8``, puis ``dig www.google.com`` et ``ping www.google.com`` (résolution DNS internet), puis ``dig www.woodytoys.lab`` et ``ping www.woodytoys.lab`` (résolution DNS intranet).
+
+* Observation : la connectivité IP est fonctionnelle (ping vers 192.168.0.254 et 8.8.8.8 réussi), mais la résolution DNS échoue : ``dig www.google.com`` retourne ``REFUSED``, ``ping www.google.com`` affiche une erreur de résolution, et la résolution de ``www.woodytoys.lab`` échoue également.
+
+* Attendu : Le poste direction doit pouvoir résoudre et joindre les noms Internet (www.google.com) via résolution DNS récursive et
+les noms intranet (www.woodytoys.lab) via la zone interne.
 
 # 2. Collecte des symptômes
 
@@ -173,7 +180,7 @@ Le processus a été terminé manuellement via un signal SIGKILL (-9), suivi d'u
 
 J'ai effectué les tests finaux depuis le client direction.
 
-## 5.1 Test Internet :
+## 5.1 Test Internet
 
 Commande : ``dig www.google.com``
 
@@ -183,7 +190,7 @@ Résultat : la résolution de www.google.com aboutit et le serveur DNS ne renvoi
 
 Déduction : l’accès aux ressources Internet est rétabli sur le plan DNS. La correction du sous-réseau dans la configuration de ``named.conf`` sur le resolver permet au poste Direction d’utiliser la résolution récursive.
 
-## 5.2 Test Intranet :
+## 5.2 Test Intranet
 
 Commande : ``dig www.woodytoys.lab``
 
